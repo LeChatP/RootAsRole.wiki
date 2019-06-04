@@ -31,7 +31,7 @@ To edit the configuration file you must first assume the root role using the sr 
 
 After that a new shell is opened. This shell contains the capabilities of the role that has been taken by the user. You can then edit capabilityRole.xml file to define your own roles (/etc/security/capabilityRole.xml).
 
-![Screenshot](doc/assumerootrole.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/assumerootrole.png)
 
 ## Example
 
@@ -66,7 +66,7 @@ The advantage of RootAsRole module is that it allows controlling the list of pri
 ```
 
 As you may note, here the user awazan has got a shell with privileges cap_net_raw and cap_sys_nice that are activated.
-![Screenshot](doc/assumerole1.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/assumerole1.png)
 
 Another interesting feature of our module is that it allows controlling indirectly the resource on which the privilege will be used. For example,  let's suppose that the administrator wants to let user awazan to use the privilege cap_net_raw only with tcpdump and only on the interface ens160. In this case, the administrator should provide the following configuration file:
 
@@ -99,9 +99,9 @@ Another interesting feature of our module is that it allows controlling indirect
 
 As you see here, user awazan can run tcpdump to sniff the traffic of ens160 interface, but not other interfaces.
 
-![Screenshot](doc/tcpdumparg1.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/tcpdumparg1.png)
 
-![Screenshot](doc/tcpdumparg2.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/tcpdumparg2.png)
 
 It should be noted that when the administrator doesn't precise any arguments with a command, the user can run the command with any option (s)he wants.
 
@@ -145,7 +145,7 @@ For example, suppose that we have edited our configuration file as following:
 
 User awazan is member of adm group. So here we have conflictual situation because user awazan can run only tcpdump with this role, whereas his group allows him to have a privileged shell. As explained before, we give more priority to configuration of the user awazan. So in this case user awazan will be only able to run tcpdump, although that the other members of his group will be able to have a privileged shell.
 
-![Screenshot](doc/assumerole11.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/assumerole11.png)
 
 Another conflictual situation can be created between groups. For example, we have edited the configuration file to allow the members of groups adm, awazan and secretary to assume the role role1. No configuration is defined for user awazan. However, user awazan belongs to groups adm and awazan that have conflictual configurations.
 
@@ -183,7 +183,7 @@ Another conflictual situation can be created between groups. For example, we hav
 
 In this case, we designed our module to give the most generous decision. So in this case, the user awazan will get a privileged shell.
 
-![Screenshot](doc/assumerole111.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/assumerole111.png)
 
 Finally users can be suspended from assuming roles by adding an empty commands attributes. For example, here we suspend the user awazan from assuming the role role1.
 
@@ -225,7 +225,7 @@ Finally users can be suspended from assuming roles by adding an empty commands a
 
 As you may notice, the user awazan is not able to assume role1.
 
-![Screenshot](doc/assumerole1111.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/assumerole1111.png)
 
 ### Get the List of available commands (-i option)
 
@@ -270,7 +270,7 @@ A user can know the list of commands that he can use with a role by adding the i
 
 Here user awazan can use with role1 the commands tcpdump and iptables.
 
-![Screenshot](doc/assumerole11111.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/assumerole11111.png)
 
 ### No Root mode (-n option)
 
@@ -314,12 +314,12 @@ For example, lets suppose that the administrator has defined the following confi
 
 The root user must use "-n" option to assume a role.
 
-![Screenshot](doc/scenarioNoRoot/norootnoption.png).
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioNoRoot/norootnoption.png).
 
 As you see, the root user obtains only the list of privileges given to him by the administrator.
 
-![Screenshot](doc/scenarioNoRoot/privilegeshell.png).
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioNoRoot/privilegeshell.png).
 
 Under this mode, set-uid-root programs will not have the full list of privileges and they can not be launched.
 
-![Screenshot](doc/scenarioNoRoot/setuidping.png).
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioNoRoot/setuidping.png).
