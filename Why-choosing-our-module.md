@@ -10,7 +10,7 @@ However, one can use our module to obtain similar results to su and sudo command
 
 Sudo and su commands come with the bit s  set by default.  The bit s (setuid bit) allows a user to run a program with the privileges of program's owner. If the owner of these commands/tools is root, then any user can run these programs with the root's privileges. In Linux, different other basic commands have the bit s by default, such as ping, passwd and mount commands. In addition, many third party tools may require the activation of this bit for their tools. Having the bit s set in an executable is dangerous especially  when these tools provide users with a shell or allow them to execute arbitrary commands. For example, the command find comes with "-exec" option that allows us to be root:
 
-![Screenshot](doc/rootfindcommand1.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/rootfindcommand1.png)
 
 Using our module, an administrator can define a role that contains only the privileges needed by find command. Also the administrator can limit the use of some options of this command so that the user can not use "-exec" option. 
 
@@ -24,15 +24,15 @@ Lets show how we can remove the bit s from ping program and use our module to ru
 
    2. check the ping has the bit s
 
-      ![Screenshot](doc/checkbitsping.png)
+      ![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/checkbitsping.png)
 
    3. remove the bit s from ping using the command chmod
 
-      ![Screenshot](doc/removebitsping.png)
+      ![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/removebitsping.png)
 
    4. quit our privileged shell and  check that you can not use any more the ping program.
 
-      ![Screenshot](doc/wihtoutbitsping.png)
+      ![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/wihtoutbitsping.png)
 
    5. re-assume the role root to configure our capabilityRole.xml file so that the user awazan can use ping program. Here is the new configuration file.
 
@@ -63,7 +63,7 @@ Lets show how we can remove the bit s from ping program and use our module to ru
 
    6. User awazan assume the role1 with the "-c" option to run ping program.
 
-      ![Screenshot](doc/workping.png)
+      ![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/workping.png)
 
 It works!
 
@@ -93,25 +93,25 @@ Here is a simple python script that needs to bind a server on the port 80 [9] (t
 
 If we try to execute the script without any privilege, we get the expected 'Permission denied'.
 
-![Screenshot](doc/scenarioPython/pythonpermissiondenied.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioPython/pythonpermissiondenied.png)
 
 The first solution consists in using the setcap command in order to attribute the cap_net_bind_service capability to the python interpreter. Doing this create a security problem; now users present in the same system have the same privilege.
 
-![Screenshot](doc/scenarioPython/solutionWithSetcap.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioPython/solutionWithSetcap.png)
 
 The second solution is to use pam_cap.so module, as follows:
 
 The administrator sets cap_net_bind_service in the /etc/security/capability.conf file (pam_cap's configuration file).
 
-![Screenshot](doc/scenarioPython/capConf.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioPython/capConf.png)
 
 As you see, the inheritable set of the shell has now the new capability.
 
-![Screenshot](doc/scenarioPython/bashPamCap.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioPython/bashPamCap.png)
 
 The administrator has to use setcap command to inject cap_net_bind_service in the Effective and Inheritable set of the interpreter. After that the user can run the script.
 
-![Screenshot](doc/scenarioPython/WithPamCap.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioPython/WithPamCap.png)
 
 However, in this case all scripts run by the same user will have the same privilege :(
 
@@ -145,7 +145,7 @@ Our solution provides a better alternative. Suppose that the capabilityRole.xml 
 
 Then the user needs only to assume role1 using our sr tool and then run his (her) script. (S)he can use other shell to run the other non-privileged scripts.
 
-![Screenshot](doc/scenarioPython/pythonserverwork.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioPython/pythonserverwork.png)
 
 Suppose that the administrator wants to ensure that his user will run his http server script only on port 80 and not any port. The administrator will ask his user to modify his web server script to take the port number as an argument. Thus the new code will be as following:
 
@@ -206,9 +206,9 @@ After that the administrator will re-edit the capabilityRole.xml file to include
 
 As you see, the user will be able then to run his script on port 80 and not any other port.
 
-![Screenshot](doc/scenarioPython/runscriptwithp80.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioPython/runscriptwithp80.png)
 
-![Screenshot](doc/scenarioPython/runscriptwithp90.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarioPython/runscriptwithp90.png)
 
 ### Scenario 2: LD_PRELOAD
 
@@ -274,15 +274,15 @@ int socket(int domain, int type, int protocol){
 
 As we can see, we need the capability cap_net_raw to open this socket.
 
-![Screenshot](doc/scenarPreload/socketWithoutWithSetcap.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarPreload/socketWithoutWithSetcap.png)
 
 But, when the LD_PRELOAD is configured, Linux kernel disables the interception of socket() call. The following figure shows how the interception works correctly after having removed the capability from the binary file (setcap -r), and not correctly when the capability is re-added to the binary file.
 
-![Screenshot](doc/scenarPreload/preloadWithoutWithSetcap.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarPreload/preloadWithoutWithSetcap.png)
 
 With our module, no need to set the capability in the binary file: you can open the socket and intercept the connection.
 
-![Screenshot](doc/scenarPreload/preloadWithRole.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarPreload/preloadWithRole.png)
 
 ### Scenario 3
 
