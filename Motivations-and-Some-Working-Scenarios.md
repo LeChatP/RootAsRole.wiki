@@ -120,7 +120,7 @@ Our solution provides a better alternative. Suppose that the capabilityRole.xml 
 ```Xml
     <role name="role1">
       <capabilities>
-        <capability>cap_net_raw</capability>
+        <capability>cap_net_bind_service</capability>
       </capabilities>
       <users>
         <user name="root"/>
