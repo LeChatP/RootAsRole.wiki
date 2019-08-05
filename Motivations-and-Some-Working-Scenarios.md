@@ -280,6 +280,18 @@ But, when the LD_PRELOAD is configured, Linux kernel disables the interception o
 
 ![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/preloadWithoutWithSetcap1.png)
 
+
+```Xml
+         <role name="role1">
+            <capabilities>
+            <capability>cap_net_raw</capability>
+            </capabilities>
+            <users>
+            <user name="awazan"> </user>
+            </users>
+         </role>
+
+
 With our module, no need to set the capability in the binary file: you can open the socket and intercept the connection.
 
 ![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/preloadWithRole1.png)
