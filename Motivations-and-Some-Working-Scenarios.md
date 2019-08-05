@@ -290,7 +290,7 @@ But, when the LD_PRELOAD is configured, Linux kernel disables the interception o
             <user name="awazan"> </user>
             </users>
          </role>
-
+```
 
 With our module, no need to set the capability in the binary file: you can open the socket and intercept the connection.
 
