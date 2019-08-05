@@ -274,15 +274,15 @@ int socket(int domain, int type, int protocol){
 
 As we can see, we need the capability cap_net_raw to open this socket.
 
-![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarPreload/socketWithoutWithSetcap1.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/socketWithoutWithSetcap1.png)
 
 But, when the LD_PRELOAD is configured, Linux kernel disables the interception of socket() call. The following figure shows how the interception works correctly after having removed the capability from the binary file (setcap -r), and not correctly when the capability is re-added to the binary file.
 
-![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarPreload/preloadWithoutWithSetcap1.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/preloadWithoutWithSetcap1.png)
 
 With our module, no need to set the capability in the binary file: you can open the socket and intercept the connection.
 
-![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/scenarPreload/preloadWithRole1.png)
+![Screenshot](https://raw.githubusercontent.com/SamerW/RootAsRole/master/doc/preloadWithRole1.png)
 
 ### Scenario 3
 
