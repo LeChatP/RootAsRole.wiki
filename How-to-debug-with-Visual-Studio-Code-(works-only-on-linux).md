@@ -87,6 +87,7 @@ Here is the `task.json` file
 ```
 
 Here is the `launch.json` file
+Change the "args" in function of what you want to debug
 ```JSON
 {
     "version": "0.2.0",
