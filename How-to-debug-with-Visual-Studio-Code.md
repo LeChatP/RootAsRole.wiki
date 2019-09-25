@@ -135,28 +135,6 @@ Change the "args" in function of what you want to debug
             "preLaunchTask": "make ebpf",
             "miDebuggerPath": "/usr/bin/gdb",
             "additionalSOLibSearchPath": "/usr/lib/x86_64-linux-gnu/"
-        },
-        {
-            "name": "run Tests",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/tests/bin/runTests",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${cwd}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "setupCommands": [
-                {
-                    "description": "Enable pretty-printing for gdb",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ],
-            "preLaunchTask": "make tests",
-            "miDebuggerPath": "/usr/bin/gdb",
-            "additionalSOLibSearchPath": "/usr/lib/x86_64-linux-gnu/"
         }
     ]
 }
